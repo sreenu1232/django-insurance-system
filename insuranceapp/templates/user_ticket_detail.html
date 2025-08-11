@@ -1,0 +1,56 @@
+{% extends 'user_index.html' %}
+{% load static %}
+{% block body %}
+
+<div class="content-wrapper">
+
+    <section class="content">
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+              <div class="card">
+
+              <!-- /.card-header -->
+              <div class="card-body">
+                <table id="example" class="table table-bordered table-striped"><br>
+                  <tr>
+                   <h3 style="color:blue"><center <th>Ticket Form!</th><center<td></td></h3>
+                  </tr>
+                  <br>
+                  <tr>
+                    <th>Ticket Id</th>
+                    <td>{{data.id}}</td>
+                  </tr>
+                  <tr>
+                    <th>Ticket Generation Date</th>
+                    <td>{{data.creationdate}}</td>
+                  </tr>
+                  <tr>
+                    <th>Subject</th>
+                    <td>{{data.subject}}</td>
+                  </tr>
+                  <tr>
+                    <th>Nature of Issue</th>
+                    <td>{{data.issue}}</td>
+                  </tr>
+                  <tr>
+                    <th>Discription</th>
+                    <td>{{data.discription}}</td>
+                  </tr>
+                  <tr>
+                    <th>Admin Remark</th>
+                    <td>
+                      {% for i in traking %}
+                      {{i.status}}
+                      {% endfor %}
+                    </td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+ </div>
+{% endblock %}

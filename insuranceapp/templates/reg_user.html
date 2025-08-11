@@ -1,0 +1,43 @@
+{% extends 'admin_index.html' %}
+{% load static %}
+{% block body %}
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">Register User</h5>
+        <!-- Primary Color Bordered Table -->
+        <table class="table">
+            <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Gender</th>
+                <th>Mobile No</th>
+                <th>Creationdate</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for i in data %}
+            <tr class="table-warning">
+                <td class="table-danger">{{forloop.counter}}</td>
+                <td class="table-info">{{i.user.first_name}}</td>
+                <td class="table-info">{{i.user.username}}</td>
+                <td class="table-info">{{i.gender}}</td>
+                <td class="table-info">{{i.mobile}}</td>
+                <td class="table-secondary">{{i.creationdate}}</td>
+                <td>
+                    <a href="{% url 'delete_user' i.id %}" onclick="return confirm('Are you sure?')">
+                        <button type="button" class="btn btn-danger"><i class="fa fa-trash-o"></i></button>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <!-- End Primary Color Bordered Table -->
+    </div>
+</div>
+
+{% endblock %}

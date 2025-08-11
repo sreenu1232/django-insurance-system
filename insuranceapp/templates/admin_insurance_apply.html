@@ -1,0 +1,65 @@
+{% extends 'admin_index.html' %}
+{% load static custom_tags %}
+{% block body %}
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">{{request.GET.action|get_policy_status}} Policy</h5>
+        <!-- Primary Color Bordered Table -->
+        <table class="table">
+            <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Policy Holder Name</th>
+                <th>Policy Contact Holder Number</th>
+                <th>Policy Holder Gender</th>
+                <th>Policy Name</th>
+                <th>Category</th>
+                <th>Subcategory</th>
+                <th>Sum Assured</th>
+                <th>Premium</th>
+                <th>Tenure</th>
+                <th>Creationdate</th>
+                {% if not request.GET.action == "1" %}
+                <th>Status</th>
+                {% endif %}
+                {% if request.GET.action == "1" %}
+                <th>Action</th>
+                {% endif %}
+            </tr>
+            </thead>
+            <tbody>
+            {% for i in data %}
+            <tr class="table-warning">
+                <td class="table-danger">{{forloop.counter}}</td>
+                <td class="table-info">{{i.register.user.first_name}}</td>
+                <td class="table-info">{{i.register.mobile}}</td>
+                <td class="table-info">{{i.register.gender}}</td>
+                <td class="table-info">{{i.policy.policyname}}</td>
+                <td class="table-info">{{i.policy.category}}</td>
+                <td class="table-info">{{i.policy.subcategory}}</td>
+                <td class="table-info">{{i.policy.sum}}</td>
+                <td class="table-info">{{i.policy.premium}}</td>
+                <td class="table-info">{{i.policy.tenure}}</td>
+                <td class="table-secondary">{{i.creationdate}}</td>
+                {% if not request.GET.action == "1" %}
+                <td>{{i.get_status_display}}</td>
+                {% endif %}
+                {% if request.GET.action == "1" %}
+                <td>
+
+                    <a href="/change-policy-status/{{i.id}}/?action=2" class="btn btn-primary">Approved</a>
+                    <hr>
+                    <a href="/change-policy-status/{{i.id}}/?action=3" class="btn btn-primary">Disapproved</a>
+
+                </td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <!-- End Primary Color Bordered Table -->
+    </div>
+</div>
+
+{% endblock %}

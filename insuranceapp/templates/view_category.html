@@ -1,0 +1,40 @@
+{% extends 'admin_index.html' %}
+{% load static %}
+{% block body %}
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">Manage Category</h5>
+        <!-- Primary Color Bordered Table -->
+        <table class="table">
+            <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Category Name</th>
+                <th>Creationdate</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for i in data %}
+            <tr class="table-warning">
+                <td class="table-danger">{{forloop.counter}}</td>
+                <td class="table-info">{{i.category}}</td>
+                <td class="table-secondary">{{i.creationdate}}</td>
+                <td>
+                    <a href="{% url 'edit_category' i.id %}">
+                        <button type="button" class="btn btn-primary"><i class="fa fa-edit"></i></button>
+                    </a>
+                    <a href="{% url 'delete_category' i.id %}" onclick="return confirm('Are you sure?')">
+                        <button type="button" class="btn btn-danger"><i class="fa fa-trash-o"></i></button>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <!-- End Primary Color Bordered Table -->
+    </div>
+</div>
+
+{% endblock %}

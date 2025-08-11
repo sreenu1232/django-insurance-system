@@ -1,0 +1,50 @@
+{% extends 'admin_index.html' %}
+{% load static %}
+{% block body %}
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">Manage Policy</h5>
+        <!-- Primary Color Bordered Table -->
+        <table class="table">
+            <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Policy Name</th>
+                <th>Category Name</th>
+                <th>Subcategory Name</th>
+                <th>Sum Assured</th>
+                <th>Premium</th>
+                <th>Tenure</th>
+                <th>Creationdate</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for i in data %}
+            <tr class="table-warning">
+                <td class="table-danger">{{forloop.counter}}</td>
+                <td class="table-info">{{i.policyname}}</td>
+                <td class="table-info">{{i.category}}</td>
+                <td class="table-info">{{i.subcategory}}</td>
+                <td class="table-info">{{i.sum}}</td>
+                <td class="table-info">{{i.premium}}</td>
+                <td class="table-info">{{i.tenure}}</td>
+                <td class="table-secondary">{{i.creationdate}}</td>
+                <td>
+                    <a href="{% url 'edit_policy' i.id %}">
+                        <button type="button" class="btn btn-primary"><i class="fa fa-edit"></i></button>
+                    </a>
+                    <a href="{% url 'delete_policy' i.id %}" onclick="return confirm('Are you sure?')">
+                        <button type="button" class="btn btn-danger"><i class="fa fa-trash-o"></i></button>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <!-- End Primary Color Bordered Table -->
+    </div>
+</div>
+
+{% endblock %}

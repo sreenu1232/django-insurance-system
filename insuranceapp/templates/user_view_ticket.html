@@ -1,0 +1,39 @@
+{% extends 'user_index.html' %}
+{% load static %}
+{% block body %}
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">Ticket History Details</h5>
+        <!-- Primary Color Bordered Table -->
+        <table class="table">
+            <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Subject</th>
+                <th>Nature of Issue</th>
+                <th>Ticket Generation Date</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for i in data %}
+            <tr class="table-warning">
+                <td class="table-danger">{{forloop.counter}}</td>
+                <td class="table-info">{{i.subject}}</td>
+                <td class="table-info">{{i.issue}}</td>
+                <td class="table-secondary">{{i.creationdate}}</td>
+                <td>
+                    <a href="{% url 'ticket_detail' i.id %}">
+                        <button type="button" class="btn btn-primary">View Ticket Detail</button>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <!-- End Primary Color Bordered Table -->
+    </div>
+</div>
+
+{% endblock %}

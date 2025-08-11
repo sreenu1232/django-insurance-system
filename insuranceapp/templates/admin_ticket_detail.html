@@ -1,0 +1,70 @@
+{% extends 'admin_index.html' %}
+{% load static %}
+{% block body %}
+
+<div class="content-wrapper">
+
+    <section class="content">
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+              <div class="card">
+
+              <!-- /.card-header -->
+              <div class="card-body">
+                <table id="example" class="table table-bordered table-striped"><br>
+                  <tr>
+                   <h3 style="color:blue"><center <th>Ticket Form!</th><center<td></td></h3>
+                  </tr>
+                  <br>
+                  <tr>
+                    <th>Ticket Id</th>
+                    <td>{{data.id}}</td>
+                  </tr>
+                  <tr>
+                    <th>Ticket Generation Date</th>
+                    <td>{{data.creationdate}}</td>
+                  </tr>
+                  <tr>
+                    <th>Subject</th>
+                    <td>{{data.subject}}</td>
+                  </tr>
+                  <tr>
+                    <th>Nature of Issue</th>
+                    <td>{{data.issue}}</td>
+                  </tr>
+                  <tr>
+                    <th>Discription</th>
+                    <td>{{data.discription}}</td>
+                  </tr>
+                {% if not data.status == "UnResolved" %}
+                  <tr>
+                    <th>Admin Remark</th>
+                    <td>
+                      {{traking.remark}}
+                    </td>
+                  </tr>
+                {% endif %}
+                {% if data.status == "UnResolved" %}
+                 <form action="" method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                     <tr>
+                        <th>Admin Remark</th>
+                            <td style="weight:100">
+                                <textarea rows="5" type="text" class="form-control" name="status" required></textarea>
+                            </td>
+                     </tr>
+                     <td><td>
+                        <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                     </td></td>
+                 </form>
+                 {% endif %}
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+ </div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'user_index.html' %}
+{% block body %}
+
+<section class="section">
+      <div class="row">
+        <div class="col-lg-8">
+
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">{% if pid %}Update{% else %}From{% endif %} Ticket</h5>
+                <form action="" method="post">
+                {% csrf_token %}
+                <div class="row mb-3">
+                  <label class="col-sm-3 col-form-label">Subject:*</label>
+                  <div class="col-sm-9">
+                    <input type="text" name="subject" value="{{ticke.subject}}" class="form-control">
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <label class="col-sm-3 col-form-label">Nature of Issue:*</label>
+                  <div class="col-sm-9">
+                    <select type="text" name="issue" value="{{ticke.issue}}" class="form-control">
+                      <option value="">Nature of Issue</option>
+                      <option value="Payment of Issue"{% if ticke.issue == 'Payment of Issue' %}selected{% endif %}>Payment of Issue</option>
+                      <option value="Policy of Issue"{% if ticke.issue == 'Policy of Issue' %}selected{% endif %}>Policy of Issue</option>
+                      <option value="Claim Issue"{% if ticke.issue == 'Claim Issue' %}selected{% endif %}>Claim Issue</option>
+                      <option value="Profile Updation"{% if ticke.issue == 'Profile Updation' %}selected{% endif %}>Profile Updation</option>
+                      <option value="Other"{% if ticke.issue == 'Other' %}selected{% endif %}>Other</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <label class="col-sm-3 col-form-label">Discription:*</label>
+                  <div class="col-sm-9">
+                    <textarea type="text" rows="8" name="discription" class="form-control">{{ticke.discription}}</textarea>
+                  </div>
+                </div>
+                  <br>
+                <div align="center">
+                    <button class="btn btn-primary py-1 px-3" type="submit">Submit</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+{% endblock %}

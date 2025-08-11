@@ -1,0 +1,17 @@
+{% extends 'user_index.html' %}
+{% load static %}
+{% block body %}
+
+<section class="section dashboard">
+      <div class="row">
+
+        <!-- Left side columns -->
+        <div class="col-lg-12">
+          <h2>Insurance Management System</h2>
+            <hr>
+            <h2 align="center" style="color:red">Welcome Back ! {{request.user.first_name}}</h2>
+      </div>
+      </div>
+    </section>
+
+{% endblock %}

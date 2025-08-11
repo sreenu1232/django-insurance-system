@@ -1,0 +1,48 @@
+{% extends 'user_index.html' %}
+{% load static %}
+{% block body %}
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">{{status.request.GET.action}} Policy</h5>
+        <!-- Primary Color Bordered Table -->
+        <form action="" method="post">
+          {% csrf_token %}
+        <table class="table">
+            <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Policy Name</th>
+                <th>Policy Number</th>
+                <th>Category Name</th>
+                <th>Subcategory Name</th>
+                <th>Sum Assured</th>
+                <th>Premium</th>
+                <th>Tenure</th>
+                <th>Creationdate</th>
+                <th>Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for i in data %}
+            <tr class="table-warning">
+                <td class="table-danger">{{forloop.counter}}</td>
+                <td class="table-info">{{i.policy.policyname}}</td>
+                <td class="table-info">{{i.policynumber}}</td>
+                <td class="table-info">{{i.policy.category}}</td>
+                <td class="table-info">{{i.policy.subcategory}}</td>
+                <td class="table-info">{{i.policy.sum}}</td>
+                <td class="table-info">{{i.policy.premium}}</td>
+                <td class="table-info">{{i.policy.tenure}}</td>
+                <td class="table-secondary">{{i.creationdate}}</td>
+                <td>{{i.get_status_display}}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </form>
+        <!-- End Primary Color Bordered Table -->
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'admin_index.html' %}
+{% load static %}
+{% block body %}
+
+<section class="section">
+      <div class="row">
+        <div class="col-lg-8">
+
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">{% if pid %}Update{% else %}Add{% endif %} Sub Category</h5>
+
+              <!-- General Form Elements -->
+              <form action="" method="post">
+                {% csrf_token %}
+                <div class="row mb-3">
+                  <label class="col-sm-3 col-form-label">Category Name:*</label>
+                  <div class="col-sm-9">
+                    <select name="category" value="{{category.category}}" class="form-control">
+                        <option value="">Select Category</option>
+                        {% for i in mycategory %}
+                        <option value="{{i.id}}" {% if i.id == subcategory.category.id %}selected{% endif %}>{{i.category}}</option>
+                        {% endfor %}
+                    </select>
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <label class="col-sm-3 col-form-label">Subcategory Name:*</label>
+                  <div class="col-sm-9">
+                    <input type="text" name="subcategory" value="{{subcategory.subcategory}}" class="form-control">
+                  </div>
+                </div><br>
+                <div>
+                    <button class="btn btn-primary py-1 px-3" type="submit">Submit</button>
+                </div>
+              </form><!-- End General Form Elements -->
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+{% endblock %}
